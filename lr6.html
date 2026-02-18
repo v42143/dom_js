@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.light-theme {
+            background-color: #ffffff;
+            color: #333333;
+        }
+
+        body.light-theme .card {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+        }
+
+        body.dark-theme {
+            background-color: #333333;
+            color: #ffffff;
+        }
+
+        body.dark-theme .card {
+            background-color: #444444;
+            border: 1px solid #666;
+        }
+
+        body.dark-theme button {
+            background-color: #555;
+            color: white;
+        }
+
+        .card {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .highlight {
+            background-color: yellow;
+            color: black;
+            font-weight: bold;
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        .special-text {
+            font-size: 20px;
+            text-decoration: underline;
+            font-style: italic;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .demo-box {
+            width: 100px;
+            height: 100px;
+            background-color: #4CAF50;
+            margin: 20px auto;
+            transition: all 0.3s;
+        }
+
+        .demo-box.changed {
+            background-color: #f44336;
+            border-radius: 50%;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <h1>Работа с DOM</h1>
+    
+    <div class="card">
+        <h2 id="mainTitle">Это заголовок до изменения</h2>
+        <p id="mainParagraph">Это абзац у которого можно поменять цвет текста.</p>
+        
+        <div id="contentBlock">
+            <p>Ещё один абзац.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Изменение текста и цвета</h3>
+        <button onclick="changeTitleText()">Изменить текст заголовка</button>
+        <button onclick="changeParagraphColor()">Изменить цвет абзаца</button>
+    </div>
+
+    <div class="card">
+        <h3>Скрыть / показать текст</h3>
+        <button onclick="hideText()">Скрыть текст</button>
+        <button onclick="showText()">Показать текст</button>
+    </div>
+
+    <div class="card">
+        <h3>Добавление класса к элементу</h3>
+        <div id="demoBox" class="demo-box"></div>
+        <button onclick="addClassToElement()">Добавить класс к квадрату</button>
+        <button onclick="removeClassFromElement()">Убрать класс</button>
+        <p>Нажимая меняется форма и цвет квадрата</p>
+    </div>
+
+    <div class="card">
+        <h3>Переключатель темы</h3>
+        <button onclick="toggleTheme()">Переключить тему</button>
+        <p>Текущая тема: <span id="themeStatus">светлая</span></p>
+    </div>
+
+    <script>
+        function changeTitleText() {
+            const title = document.getElementById('mainTitle');
+            
+            title.textContent = 'Это заголовок после!';
+            
+        }
+
+        function changeParagraphColor() {
+            const paragraph = document.getElementById('mainParagraph');
+            
+            const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6', '#1abc9c'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            paragraph.style.color = randomColor;
+            paragraph.style.fontWeight = 'bold';
+            
+        }
+
+        function hideText() {
+            const paragraph = document.getElementById('mainParagraph');
+            
+            paragraph.classList.add('hidden');
+            
+            
+        }
+
+        function showText() {
+            const paragraph = document.getElementById('mainParagraph');
+            
+            paragraph.classList.remove('hidden');
+            
+        }
+
+        function addClassToElement() {
+            const box = document.getElementById('demoBox');
+            
+            box.classList.add('changed');
+            
+        }
+
+        function removeClassFromElement() {
+            const box = document.getElementById('demoBox');
+            
+            box.classList.remove('changed');
+            
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeStatus = document.getElementById('themeStatus');
+            
+            if (body.classList.contains('light-theme')) {
+                body.classList.remove('light-theme');
+                body.classList.add('dark-theme');
+                themeStatus.textContent = 'тёмная';
+            } else {
+                body.classList.remove('dark-theme');
+                body.classList.add('light-theme');
+                themeStatus.textContent = 'светлая';
+            }
+        }
+
+        window.onload = function() {    
+        };
+    </script>
+</body>
+</html>
